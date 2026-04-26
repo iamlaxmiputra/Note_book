@@ -1,0 +1,99 @@
+1-2-2026 : VPC, Elastic IP, Launch Template
+=============================================================================================================
+
+1. VPC - Virtual private cloud:
+=============================================================================================================================
+      - vpc creation 
+      - Internet gateway
+      - Subnets
+      - Nat gateways
+      - route tables
+      - public and private IP's
+      - How to calculate IP address range?
+
+IPV4: Internet protocol version 4 - 32 bit
+IPv6: Internet protocol version 6 - 128 bit
+
+IPV4 - N.N.N.N 
+
+Private IPs:
+  10.y.y.y       - Big networks
+  172.x.y.y      - Default VPC in AWS  
+  192.168.y.y    - Home network 
+ 
+x - 16-31
+y - 0-255
+
+Public IPs: Apart from above range all public IPs
+            Public are limited.
+
+Range: CIDR - Base IPs and Subnet mask
+
+/8 - /32 - Datacenter
+/16 - /32 - cloud
+
+40 IPs:  2 power 32 - 26 => 2 power 6 = 64 => 5 IPs are reserved by AWS => 59 IPs
+
+Ex: 
+10.0.0.0/28
+
+32-28=4 
+2*2*2*2 =16
+=================================
+/31 - 2
+/30 - 4
+/29 - 8
+/28 - 16
+/27 - 32
+/26 - 64
+/25 - 128
+/24 - 256
+
+VPC Range: 10.1.0.0/16
+
+subnet:
+        public-subnet-1a  - 10.1.2.0/26
+        public-subnet-1b  - 10.1.3.0/26
+        private-subnet-1a - 10.1.4.0/26
+        private-subnet-1b - 10.1.5.0/26
+=============================================================================================================================
+Steps for Creating VPC :
+=============================================================================================================================
+1. Create an vpc
+      name: devops-vpc
+      CIDR block: 10.1.0.0/16
+
+2. Create an Internet gateway and attach to VPC
+       name: devops-igw
+
+3. Create 2 public subnets:
+        public-subnet-1a - 10.1.2.0/26
+        public-subnet-1b - 10.1.3.0/26
+
+Note: "Enable auto-assign public IPv4 address"  for public subnets
+
+4. Create public route table, Route the traffic from internet gateway to Route table, associate public subnets with public route table.
+       name: public-devops-rt
+===========================================================================================================================
+2. Elastic IP: Permanent public IP address.
+
+Allocate Elastic IP addresses
+Associate Elastic IP addresses
+Dissociate Elastic IP address
+Release Elastic IP addresses
+
+===========================================================================================================================
+Launch template:
+In AWS, a Launch Template is basically a blueprint for launching EC2 instances.
+
+Think of it as a saved set of instructions that tells AWS how an EC2 instance should be created.
+
+ Create Launch template: 
+  * OS: redhat
+  * instance type: t2.micro
+  * HD: 10
+  * security group: private-machine-2a-sg,private-machine-2b-sg
+  *key pair: devops
+  * AMI - Application OS
+  
+=================================================================================================================================

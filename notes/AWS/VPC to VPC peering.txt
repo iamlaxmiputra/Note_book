@@ -1,0 +1,37 @@
+VPC <==> VPC
+10.0.0.0 <==> 20.0.0.0
+
+create 2 VPC
+1. VPC1 --> VPC1-10.0.0.0/16-->subnet-10.0.1.0/24 --> route table --> attach to VPC1 
+
+under routetable -->--> subnet association --> attch subnet-10.0.1.0/24 
+routes --> edit --> 0.0.0.0 --> IG--> select--> create
+
+
+1. VPC2--> VPC2-20.0.0.0/16-->subnet-20.0.1.0/24 --> route table --> attach to VPC2 
+
+under routetable -->--> subnet association --> attch subnet-20.0.1.0/24 
+routes --> edit --> 0.0.0.0 --> IG--> select--> create
+
+go to subnet--> edit subnet- -> enable auto-assign IPV4 address
+
+Now go to peering connections --> create --> name --> select VPC1 ID --> select My account --> reagion--> VPC2 ID --> create
+now go and check in both VPC1 and 2 route tables --> associated with both IP (peering) 
+
+both instances should have ssh port 22 enables
+and all traffic ports enabled
+Note actually for ping iG need to enable
+
+now launch ec2 instances and login with one public ip
+check able to ping vpc 2 private IP
+also connect to VPC2 private IP and check able to connect
+
+able to browse 
+Note: two way connection should be required for peering (add in both rt-->peering with IP range)10.0.0.1/24 <=>20.0.0.2/28 accept and Update the 
+peerconnection id
+
+
+
+
+ex:
+20.0.11.108 <==> 10.0.19.239

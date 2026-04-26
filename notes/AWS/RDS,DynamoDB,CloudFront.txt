@@ -1,0 +1,228 @@
+RDS:
+Amazon RDS (Relational Database Service) is a fully managed database service provided by Amazon Web Services. It allows you to set up, operate, and scale relational databases in the cloud without managing the underlying infrastructure.
+
+Use RDS when:
+You want managed database infrastructure
+You prefer focusing on application development
+You need high availability without complex setup
+
+-----------------------------------------------------------------------
+Avoid RDS when:
+You need full OS-level control
+You require exotic DB configurations
+You want ultra-high performance tuning
+
+
+RDS supports multiple database engines, including:
+MySQL
+PostgreSQL
+MariaDB
+Oracle Database
+Microsoft SQL Server
+Amazon Aurora
+
+RDS automates tasks such as:
+Database backups
+High availability setup
+Monitoring
+Scaling
+---------------------------------------------------------
+
+✅ Use Cases of Amazon RDS
+
+1. Web & Mobile Applications : Backend databases for apps, E-commerce platforms
+2. Enterprise Applications: HR and financial applications
+3. SaaS Applications: Multi-tenant database systems
+4. High-Availability Systems: Applications requiring automatic failover and Mulyi-AZ
+5. Analytics & Reporting:BI dashboards connected to relational databases
+6. Lift-and-Shift Migrations: Moving on-prem databases to the cloud without major changes
+
+
+Disadvantages: 
+1. Less Control
+2. Cost Can Increase
+3. Scaling Limitations
+=========================================================================================
+Install MySQL in EC2
+
+sudo dnf install https://dev.mysql.com/get/mysql80-community-release-el9-1.noarch.rpm -y
+sudo rpm --import https://repo.mysql.com/RPM-GPG-KEY-mysql-2023
+sudo dnf clean all
+sudo dnf install mysql-community-server -y
+sudo systemctl start mysqld
+sudo systemctl enable mysqld
+
+Now run mysql -h <database_dns_name > -P 3306 -u <username> -p 
+
+Example:  mysql -h database-1.codmkyg2srtu.us-east-1.rds.amazonaws.com -P 3306 -u admin -p
+
+press enter
+Enter the Password
+Now your in mysql 
+
+
+CREATE DATABASE mydatabase;
+SHOW DATABASES;
+USE mydatabase;
+------------------------------------------------
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+-------------------------------------------------
+Insert multiple rows:
+INSERT INTO users (name, email)
+VALUES 
+('Alice Smith', 'alice@example.com'),
+('Bob Johnson', 'bob@example.com');
+
+ SELECT * FROM users;
+
+===================================================================================================================================
+
+E-Commerce Website (Online Shopping Platform)
+
+Example Scenario:
+An online store similar to Amazon or Flipkart.
+
+How RDS is Used:
+Stores customer data (name, address, orders)
+Manages product catalog
+Handles transactions and payments
+Tracks inventory
+
+Why RDS?
+
+Multi-AZ for high availability
+Automated backups (critical for order data)
+Read replicas to handle high traffic during sales (e.g., Black Friday)
+==========================================================================
+Banking / Financial Application
+
+How RDS is Used:
+Stores transaction records
+Maintains account balances
+Stores audit logs
+Ensures ACID compliance for financial consistency
+==============================================================
+A company running HR or payroll software.
+Employee records
+Salary details
+Leave management
+Attendance tracking
+
+================================================================
+Real-Time Architecture Example
+
+Let’s say you build a travel booking website:
+Frontend → Hosted on EC2 or ECS
+Backend API → Connects to RDS
+RDS (MySQL/PostgreSQL) → Stores:
+User accounts
+Booking records
+Payment transactions
+Read Replica → Handles reporting queries
+Multi-AZ → Provides failover
+If the primary DB fails → AWS automatically switches to standby → Application continues running with minimal downtime.
+
+========================================================================================================================
+
+DynamoDB
+DynamoDB means Amazon DynamoDB, a fully managed NoSQL database service provided by Amazon Web Services (AWS).
+
+
+DynamoDB is a NoSQL database that stores data in key-value and document formats. It is designed to be:
+
+⚡ Very fast (single-digit millisecond response time)
+📈 Highly scalable
+🔒 Secure and fully managed (AWS handles servers, scaling, backups)
+
+When will use?
+1️⃣ Automatic Scaling
+2️⃣ High Performance
+3️⃣ Serverless: you don’t manage infrastructure. AWS handles: Hardware Patching, Replication,Backups
+4️⃣ High Availability
+5️⃣ Flexible Data Model
+
+ DynamoDB is a fast, scalable, cloud-based NoSQL database service used to store and retrieve large amounts of data with low latency.
+
+
+Example:
+1. E-commerce Website (Like Amazon)
+Scenario:
+
+You open a shopping app and:
+Millions of users shopping at the same time
+Needs very fast read/write speed
+Must scale during big sales (Black Friday)
+
+2.  Food Delivery App (Like Uber Eats)
+
+Place an order,Track delivery location,See order status changing live
+
+DynamoDB stores:
+Order details
+Driver status
+Live order state (Preparing → Picked → Delivered)
+
+====================================================================================
+Clod Front
+Amazon CloudFront is a Content Delivery Network (CDN) service provided by Amazon Web Services.
+It helps deliver content (websites, images, videos, APIs) to users faster by caching content at global edge locations.
+
+CloudFront is a global CDN that:
+Caches your content closer to users
+Reduces latency
+Improves website speed
+Protects applications from attacks
+
+How It Works:
+User opens website (example: www.myapp.com)
+Request goes to nearest CloudFront Edge Location
+If content is cached → returned immediately
+If not cached → CloudFront fetches from origin server
+Stores (caches) it for next users
+
+What Can Be an Origin?
+CloudFront can connect to:
+Amazon S3 (static files)
+Amazon EC2 (web servers)
+Elastic Load Balancing
+On-premises servers
+APIs
+-------------------------------------------------------------------------------------------
+Real-Time Example
+Example: E-commerce Website
+Imagine a website like Amazon.
+
+Without CloudFront:
+Every user request goes to main server (maybe in US)
+Users in India/Europe experience slow loading
+
+With CloudFront:
+Images, CSS, JS are cached globally
+Users get content from nearest location
+Website loads much faster
+
+
+========================================================================
+✅ Advantages of CloudFront
+1️⃣ Faster Performance: Low latency., Global edge network
+2️⃣ Reduced Server Load: Caches static content, Backend handles fewer requests
+3️⃣ Security: AWS Shield (DDoS protection), AWS WAF integration, HTTPS support
+4️⃣ Cost Efficient: Reduces bandwidth usage from origin
+
+
+
+
+
+
+
+
+
+
+
+
+

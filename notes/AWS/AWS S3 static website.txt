@@ -1,0 +1,100 @@
+AWS S3: 
+Simple storage service
+==================================
+
+Amazon S3 Store and retrieve any amount of data from anywhere
+Amazon S3 is an object storage service that offers industry-leading scalability, data availability, security, and performance.
+
+Every object in S3 is stored in a bucket. To upload files and folders to S3, you'll need to create a bucket where the objects will be stored.
+
+1 Region - 100 buckets
+1 Bucket - 50 TB
+   
+command: 
+     * aws s3 ls                                                              // list all buckets
+     * aws s3 cp file.txt s3://devops-automation-bucket-flipkart              // upload object
+     * aws s3 cp s3://devops-automation-bucket-flipkart/Interview.txt .       // Download object
+     * aws s3 cp . s3://devops-automation-bucket-flipkart/ --recursive        // upload recursively
+     * aws s3 cp s3://devops-automation-bucket-flipkart/ . --recursive        // Download recursively
+     * aws s3 rm  s3://devops-automation-bucket-flipkart/Interview.txt        // delete object  
+     * aws s3 mb  s3://aws-automation-bucket-flipkart                         // make bucket
+     * aws s3 rb s3://aws-automation-bucket-flipkart                          // remove bucket
+     * aws s3 cp s3://bucket-1  s3://bucket-2 --recursive                     // copy between 2 buckets
+     * aws s3 mv transaction.json s3://devops-automation-bucket-flipkart      // move from local to bucket
+     * aws s3 mv s3://devops-automation-bucket-flipkart/transaction.json      // move from bucket to local machine
+=======================================================================================================================
+ Lifecycle Type 
+------------------------------------
+STANDARD_IA (30days)
+Intelligent-Tiering (no minimum storage duration)
+One-Zone IA (30 days)
+Glacier (90days)
+GLACIER → DEEP_ARCHIVE (180 days )
+------------------------------------
+Duration:   
+------------------------------------
+| STANDARD → GLACIER after 30 days |
+| Delete logs older than 90 days   |    
+| Abort uploads older than 7 days  |
+=================================================================================
+| From → To                | Why                                              |
+| ------------------------ | ------------------------------------------------ |
+| `STANDARD → STANDARD_IA` | Objects not frequently accessed but still needed |
+| `STANDARD_IA → GLACIER`  | Archival to save cost                            |
+| `GLACIER → DEEP_ARCHIVE` | Long-term retention, rarely accessed             |
+--------------------------------------------------------------------------------
+==================================================================================================
+S3 bucket static website:
+---------------------------------------------------------------------------
+Upload any index (website) to s3 
+1. Enable static website -> properties
+2. Block public access (bucket settings) - turn off -> Permissions
+3. Add below Bucket policy -> Permissions
+
+Bucket policy:
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Principal": "*",
+            "Action": "s3:GetObject",
+            "Resource": "arn:aws:s3:::<bucket_name>/*"
+        }
+    ]
+} 
+
+4. Access the URL generated after enabling  Enable static website:
+http://aws-devops-buckeeeeeet.s3-website.us-east-2.amazonaws.com/
+
+If you want to restrict for particular person to access your bucket,
+Update this policy in S3 
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::314240764165:user/developer"
+      },
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::my1sttests3bket/*"
+    }
+  ]
+}
+=======================================================================================
+1. By user:
+"AWS": "arn:aws:iam::314240764165:user/developer"
+2.  By IP:
+"Condition": {
+  "IpAddress": {
+    "aws:SourceIp": "203.0.113.0/24"
+	
+========================================================================================
+Pre-signed URL 
+
+Presigned URLs are used to grant access to an object for a limited time.
+
+ Select your bucket --> select yor object --> actions --> sare with pre-signed URLs -->mention the times --> create 
+ Now copy the URL and share.

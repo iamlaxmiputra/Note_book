@@ -1,0 +1,61 @@
+git stash
+----------
+git satsh will send the uncommited staged or untracked files into temporary area in order to work on other files
+
+commands
+git stash -u 
+will send working directory area files to temporary area 
+
+git stash
+will send staged files to temporary area
+
+git stash list
+will list all the stashed files with stash id
+
+git stash pop 
+will bring back files from temporary are to working directory / staging area and clear the stash list
+
+git stash apply
+will bring back files from temporary are to working directory / staging area and it will not clear the list
+
+git stash drop <stashid>
+it is used to clear particular stshed id from temporary area-----
+
+git stash clear 
+it will clear all stashed files in temporary area
+
+*****************************************************************************************************
+
+# You modified app.js
+# Discard changes in working directory
+git restore app.js
+
+# Realize you staged by mistake, unstage it
+git restore --staged app.js
+----------------------------------------------------------------------------------
+git restore only affects working directory or staging area.
+It does not delete commits. For reverting commits, you’d use git revert or git reset.
+======================================================================================
+
+You want to verify from another EC2 instance whether port 8080 is open/reachable on a target instance.
+First: Know what “enabled” really means
+For port 8080 to be reachable, ALL of these must be true:
+
+App/service is running and listening on 8080 on the target instance
+Security Group allows inbound 8080
+NACL allows 8080 (if customized)
+OS firewall (iptables / ufw) allows it
+
+What is Telnet?
+Telnet is a network protocol and command-line tool used to connect to a remote device over TCP/IP.
+
+Key Points
+Test if a port is open on a server.
+Sometimes used to access remote servers (less common now because it’s insecure).
+
+How it works
+You run:
+telnet <IP_ADDRESS> <PORT>
+
+Example:
+telnet 10.0.0.5 8080

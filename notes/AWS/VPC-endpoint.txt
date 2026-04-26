@@ -1,0 +1,30 @@
+VPC endpoint
+===========================
+A VPC Endpoint in Amazon Web Services (AWS) allows you to privately connect your Virtual Private Cloud (VPC) to 
+supported AWS services without using the public internet.
+=======================================================================================
+Gateway:
+(Available only for Amazon S3 and Amazon DynamoDB
+
+1. Your EC2 instances inside VPC need S3 access
+2. Free (lower cost)
+---------------------------------------------------------------------------------
+Interface: 
+1. ENI based (flexible, secure, works everywhere, costs money)
+Interface Endpoint (PrivateLink)
+Used for:
+Amazon EC2
+Amazon SNS
+Many other AWS and third-party services
+
+Creates an Elastic Network Interface (ENI) with a private IP in your subnet.
+2. Paid
+You need access from on-prem via Direct Connect
+You need security group–level control
+------------------------------------------------------------------------------------
+crete VPC endpoint --> AWS services --> Under services select (com.amazonaws.us-east-1.s3 amazon Gateway) -->select VPC -->create
+
+
+
+	
+

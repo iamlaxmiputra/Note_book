@@ -1,0 +1,33 @@
+create one VPC with any range ex:12.0.0.0/16
+create two subnets:
+create subnet1 -> name --> public-subnet -> 12.0.1.0/24 --> select vpc
+create subnet2 --> name --> private-sbnet -->12.0.2.0/28 --> select vpc
+create route table --> slecet vpc --> create
+create Internet gate way --> myig
+go to route table --> subnet assosiation --> click on public-subnet and assosiate
+in route table --> routes--> edit --> 0.0.0.0 --> Internet gate way --> select myig --> save
+
+lanch 2 instances
+1 instance --> public-instance--> select vpc--> public-subnet -->security group --> create
+2nd instance --> private-instance--> select vpc--> private-subnet -->security group --> create
+
+login to 1st instance --> public-instance--> check able to access internet --> login and check ping google.com
+
+you cannont login to 2nd instance bcoz no IG is attached
+so copy keypair and login with 1st instance --> public-instance --> vi file (paste .pem here)
+-->chmod 400 file
+-->ssh -i file ec2-user@<private IP of 2nd instance>
+able to connect this we called as 
+Baiston host/jump server/jump box/jump
+but login and check ping google.come
+it wont work since no IG connected
+
+so
+create NATgateway --> select public-subnet --> connectivity type "public"-->elastic ip -- create
+
+create private routetable -> assosiate private-subnet- ->routes --> add NATgateway --> slect natgateway --> save
+now try to access internet using private-instanance 
+
+
+when we have not create IG to private sIP:
+we can access the private vpc using "baiston host/jump box/jump server/"

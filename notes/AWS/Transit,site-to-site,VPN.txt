@@ -1,0 +1,43 @@
+Transit gateway:
+===========================================================================================================================
+An AWS Transit Gateway (TGW) is a centralized n/w hub that connects multiple networks together.
+
+         VPC A
+            |
+VPC B — Transit Gateway — On-prem
+            |
+          VPC C
+
+Transit Gateway does NOT provide internet access
+You still need an Internet Gateway for the internet
+================================================================================================================================
+VPN (Virtual Private Network)
+============================================================================================================================
+A VPN (Virtual Private Network) creates a secure, encrypted connection over the internet that 
+allows private communication between networks or users.
+
+What are the types of VPN?
+Client VPN (Remote Access VPN) – user to network
+Site-to-Site VPN – network to network
+========================================================================================================================
+Site-to-Site VPN connections:
+===============================================================================================================================
+Site-to-Site VPN connects one whole network to another whole network securely over the internet.
+
+On-premises network ↔ AWS VPC
+Branch office ↔ branch office
+Data center ↔ cloud
+
+Office Network (192.168.1.0/24)
+        ↔  Site-to-Site VPN  ↔
+AWS VPC (10.0.0.0/24)
+
+Office Network  ←→  Site-to-Site VPN  ←→  AWS VPC
+
+| Type                 | Who connects      |
+| -------------------- | ----------------- |
+| **Site-to-Site VPN** | Network ↔ Network |
+| Client VPN           | User ↔ Network    |
+===========================================================================================================================
+
+

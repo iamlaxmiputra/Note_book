@@ -1,0 +1,31 @@
+AWS CLI
+========================
+For Linux:
+==========
+sudo yum remove awscli
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+unzip awscliv2.zip
+sudo ./aws/install
+
+aws --version
+
+
+For ubuntu
+==========
+sudo apt update
+sudo apt install unzip curl -y
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+unzip awscliv2.zip
+sudo ./aws/install
+===============================================================================================
+
+aws configure
+enter : Access Key
+	Secret Key
+	Region
+	Output format (text/Table/Json)
+		
+details: aws sts get-caller-identity
+
+check now: aws s3 ls
+

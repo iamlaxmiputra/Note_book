@@ -1,0 +1,95 @@
+
+=======================================================
+Lambda
+
+AWS Lambda is a serverless computing service provided by Amazon Web Services (AWS) 
+that lets you run code without managing servers.
+
+You just upload your code, and AWS runs it automatically when triggered.
+
+AWS Lambda = Run your backend code without managing servers
+
+
+Write the function --> Upload it -->Set a trigger
+
+AWS: Runs it--> Scales it automatically-->Charges only for execution time
+
+----------------------------------------------
+1️. File Upload Processing (Very Common)
+
+When a user uploads an image to Amazon S3:
+S3 triggers Lambda
+Lambda resizes the image
+Saves the thumbnail back to S3
+📌 Used in: Social media apps, e-commerce websites
+---------------------------------------------------
+
+2️. Sending OTP or Email
+When a user signs up:
+API request hits Amazon API Gateway
+API Gateway triggers Lambda
+Lambda sends OTP via email/SMS
+📌 Used in: Banking apps, login systems
+
+when will use lambda:
+No server management
+✅ Automatic scaling
+✅ Pay only when code runs
+✅ High availability
+---------------------------------------------------------------------------------
+Simple Lambda function
+Usecase: AWS Lambda function that triggers automatically when a file is uploaded to S3.
+
+1. Create an S3 Bucket
+2: Create an IAM Role for Lambda
+	Go to IAM → Roles → Create role.
+	Select AWS service → Lambda → Next.
+	Attach these policies:
+		AWSLambdaBasicExecutionRole (for logging to CloudWatch)
+		AmazonS3ReadOnlyAccess (to read files from S3)
+Click Create role.
+3. Go to Lambda → Create function → Author from scratch.
+	Runtime: Python 3.11
+	Under Permissions, choose Use an existing role → select
+	Click Create function.
+4: Write Lambda Code
+
+----------------------------------------------------------------------------------------
+import boto3
+import logging
+
+s3_client = boto3.client('s3')
+logger = logging.getLogger()
+logger.setLevel(logging.INFO)
+
+def lambda_handler(event, context):
+    # Get bucket name and file key from the S3 event
+    bucket = event['Records'][0]['s3']['bucket']['name']
+    key = event['Records'][0]['s3']['object']['key']
+    
+    # Only process .txt files
+    if not key.endswith('.txt'):
+        logger.info(f"Skipped non-txt file: {key}")
+        return
+
+    # Get file content
+    response = s3_client.get_object(Bucket=bucket, Key=key)
+    content = response['Body'].read().decode('utf-8')
+    
+    logger.info(f"File uploaded: {key}")
+    logger.info(f"Content:\n{content}")
+    
+    return {
+        'statusCode': 200,
+        'body': f"Processed file: {key}"
+    }
+	
+------------------------------------------------------------------------------------------------------
+5: Set Up S3 Trigger
+	In the Lambda function page → Configuration → Triggers → Add trigger.
+	Select S3.
+	Bucket: my-text-file-bucket.
+	Event type: All object create events
+
+6: Test It
+Go to your S3 bucket → Upload a .txt file (e.g., test.txt with some text inside).

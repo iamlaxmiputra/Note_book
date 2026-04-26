@@ -1,0 +1,161 @@
+=============================================================================================================================
+* AWS Overview
+* Difference between Cloud and On-premise
+* Types of Cloud and Cloud Models
+* Global Infrastructure
+=================================================================================================================
+Notes:
+AWS - Amazon Web services
+
+AWS is an service provider who provide cloud computing services over the internet which can be accessed via web browser.
+AWS Cloud service provider provides services like IAAS(compute, network, storage etc), PAAS(in-built frameworks) and SAAS(Services offered in the form of URL) to various industries like Software, automobile, ecommerce, social media, educational institutes, financial institutes, health care, govt agencies, banking, individual etc
+
+------------------------------------
+Why Cloud ?
+------------------------------------
+Before cloud, we had traditional datacenters managed by companies.
+   * Limited network range
+   * Limited inventory
+   * Limited customers/clients
+   * Redundant datacenters are expensive to maintain.
+   * Unknown Downtime
+   * Additional capabilities - human effort - build from scratch, security, compilance etc
+   
+ Cloud service provider says, we provide services on "on-demand" request using pricing model "pay as you go model".
+     Yearly subscription cost - 70/80 lakhs
+
+     * No Own/Rent building
+     * No Purchase inventory - hardware, software, racks, AC's, coolers, network devices, firewall devices etc
+     * No Hardware engineer 
+     * No Labor - cleaning staff, electricians, security gaurds
+     * Less Internet connection
+     * No backup power and electricity
+     * No Disaster recovery - redundant datacenter
+     * Skilled DevOps Engineer with Cloud knowledge
+* Difference between Cloud and On-premise:
+=============================================================================================================================
+Cloud service providers are AWS, Azure, GCP, Rackspace, DigitalOcean, Alibaba, Oracle Cloud, IBM cloud etc
+
+On-premise - Traditional Datacenters
+
+=============================================================================================================================
+* Types of Cloud and Cloud Models:
+=============================================================================================================================
+* Types of Cloud:
+----------------------------------
+ 1. Public Cloud: In Public cloud, company will manage data/application/infrastructure and Cloud service provider provides service support.
+		EX: AWS, Azure, GCP
+ 
+ 2. Private Cloud: In private cloud, company will manage data/application and cloud service provider provides infrastructure and service support.
+		EX: VMware, Openstack
+  
+ 3. Hybrid Cloud: In Hybrid cloud, combination of public and private cloud depends on the contract signed and also combination of different cloud providers.
+		EX: ON-prem data center + aws/azure
+---------------------------------------
+Types of Cloud Models:
+---------------------------------------
+1. IAAS: Infrastructure as a service
+         IAAS contains like infrastructure services like compute, network, storage and cloud services etc
+         We/Company needs to manage all the underlying infrastructure for application and data.
+         IAAS is provided by AWS, Azure, GCP, Rackspace, DigitalOcean, Alibaba, Oracle Cloud, IBM cloud etc
+
+2. PAAS: Platform as a service
+         PAAS provides services which contains in-built framework for developers for developing applications.
+         In PAAS, we/company no need to worry about underlying infrastructure, they just need to develop application.
+         PAAS is provided by AWS, Azure, GCP, Harness, heroku etc
+
+eg:  Machine -> compute/network/storage -> install developer tool/software -> place the code -> develop application
+
+3. SAAS: Software as a service
+         SAAS provides services in the form of URL.
+         We just need to use the service, no need to worry underlying infrastructure, software and application.
+         eg: Cloud, Github, Netflix, Prime, Amazon, Gmail, G-drive etc
+
+=============================================================================================================================
+* Global Infrastructure:
+=============================================================================================================================
+1. Region: Location
+       * 38 - launched Regions each with multiple Availability Zones
+       * Asia pacific - Mumbai - ap-south-1
+
+2. Avaibility zones: Datacenters
+    * 120 - Availability Zones - min 3 and max 6 
+    *  Asia pacific - Mumbai - ap-south-1 - ap-south-1a
+                                            ap-south-1b
+                                            ap-south-1c
+
+3. Edge location: CloudFront POPs - Point of presence - Backup of Datacenter
+     * 700+ CloudFront POPs 
+
+4. Regional edge caches: Backup of CloudFront POPs
+     * 13 Regional edge caches
+
+5. 43 Local Zones & 33 Wavelength Zones for low latency applications
+
+=============================================================================================================================
+* EC2
+=============================================================================================================================
+EC2 - Elastic compute cloud
+      EC2 is an infrastructure module in AWS cloud which contains infrastructure services like EC2 instances, instance types, launch templates, auto scaling, load balancer, network and security, AMI, elastic ips etc
+
+------------------------------------------------------------------------------
+* Instance types in terms of cpu and memory:
+------------------------------------------------------------------------------
+  * General purpose: t.x, A.x, M.x series
+  * Compute optimized: C.x series
+  * Memory optimized: R.x and X.x series
+  * Storage optimized: D.x, H.x, I3,I3en series
+  * Accelerated computing optimized: P2, inf1, G2, G4 and F1 series
+
+------------------------------------------------------------------------------
+* Instance types in terms of launch instance:
+------------------------------------------------------------------------------
+ 1. on-demand instance: Based on per hour based charges.
+
+ 2. Reserved/Saving instance: Based on request and contract signed.
+              * no upfront: First use and later pay
+              * partial upfront: 50 % in advance and rest after use.
+              * full upfront: 100% in advance and then use
+              
+ 3. spot request instance: Based on request and contract signed, but with immediate use
+
+------------------------------------------------------------------------------
+* Tenancy: Tenancy defines the priority of the machine.
+------------------------------------------------------------------------------
+   1. shared tenancy - On-Demand instance
+   2. Dedicated instance tenancy - Reserved instance
+   3. Dedicated host tenancy - spot request instance
+==================================================================================================================
+* Network and Security:
+=============================================================================================================================
+1. Security groups: A security group is a set of firewall rules that control the traffic for your instance. Add rules to allow specific traffic to reach your instance.
+
+Inbound rule:  Inbound rules control the incoming traffic that's allowed to reach the instance.
+
+Outbound rule: Outbound rules control the outgoing traffic that's allowed to leave the instance.
+==================================================================================================================
+
+* AMI: Amazon machine image:
+=============================================================================================================================
+An AMI is a template that contains the software configuration (operating system, application server, and applications) required to launch your instance. You can select an AMI provided by AWS, our user community, or the AWS Marketplace; or you can select one of your own AMIs.
+
+* How to create an own AMI's?
+    - Create an instance
+    - We make some installation and configuration
+    - Select the machine -> Actions -> Image and templates -> create image
+        * Name:
+        * Description:
+        * click on create image
+    - Check AMI status under Images -> AMI's          // make AMI status comes to available
+
+* Verify the AMI created by launching new instance?
+      * create machine with AMI created and verify the changes.
+
+* How to deregister the AMI's?
+    * go to Images -> AMI's -> Select AMI's -> Actions -> Deregister AMI
+    * go to snapshots -> Select Snapshot -> Actions -> Delete snapshots
+
+
+
+
+

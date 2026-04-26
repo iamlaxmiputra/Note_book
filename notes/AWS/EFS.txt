@@ -1,0 +1,25 @@
+EFS:
+Elastic file system
+=======================================================================================
+1st create the EFS under amazon console efs file system .
+after creating open created efs
+
+1. Click on Network you can check for subnet security group and av zone.
+2. create instance with the same config
+3. after launching ec2 instance go to SG and enable all traffic
+4. Connect the instance with public IP 
+5. install "sudo yum install amazon-efs-utils"
+6. Create one directory mkdir efs
+7. Come to EFS tab click on attach	
+8. Copy paste both the commands from efs to instance
+9. now go to efs folder create any files put any file in the folder
+
+Now login to other instance which is created with same efs config
+1. repeate the step 4 to 9.
+2. check efs folder instance1 files will be present here
+3. again create any files here and check in instance 1 
+4. anycharges will display on all instances
+
+Note:EFS security group must allow NFS (2049) from EC2 SG
+-----------------------------------------------------------------------------------------------
+

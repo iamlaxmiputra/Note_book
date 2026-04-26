@@ -1,0 +1,83 @@
+============================================================================================================================
+Load Balancer:
+============================================================================================================================
+Elastic Load Balancing scales your load balancer capacity automatically in response to changes in incoming traffic.
+
+Classic LB : The Classic Load Balancer distributes incoming application traffic across multiple EC2 instance targets in multiple Availability Zones. This increases the fault tolerance of your applications. Elastic Load Balancing detects unhealthy instances and routes traffic only to healthy instances.
+=======================================
+Steps for Classic Load balancers:
+=======================================
+Load balancer name: 
+Internet-facing:
+Network mapping:
+VPC: default / custom-vpc
+Mappings: us-east-2a (use2-az1) 
+          us-east-2b (use2-az2)
+Security groups : default/custom-sg
+Listeners and routing : Listener protocol : HTTP
+                        Listener port : 80
+                        Instance protocol : HTTP
+                        Instance port: 80
+Health checks: 
+  Ping Protocol : HTTP
+  Ping Port: 80
+  Ping Path: /index.html
+Instances : Select instance and add pending as below
+Attributes:
+ Enable cross-zone load balancing
+ Enable connection draining
+=============================================================================================================
+
+SSL termination:
+1. generate/obtain certificate in ACL (amaon lisence ) (.ctr/.key)
+2. upload ssl cetificate to Load Balancer
+3. configure HTTP and HTTPS security group 80 and 443 port
+
+1. what is Load balancer?
+Its a service automatically distributes the incoming traffic to multiple target (such as instances/container/IP address) in one or more AZ's
+
+Elastic load balancer: means AWS-managed load balancing service
+
+OSI Model (Open Systems Interconnection Model) 
+7 layer: how different networking systems communicate
+
+Types: 
+Application LB
+works at appl Layer 7, for UFS (userfacinginterface HTTP & HTTPs.)
+ex: amazon app, will have low latency while browsing,costly
+AL--> will route to diffent link (like women/me/electronic/grossory etc)
+
+Featured:
+1. Helth check
+2. application support and redirect to http and HTTPs
+3. high availability 
+4. security groups
+4. low price
+
+Network LB:
+works at tarnsport layer 4, for TCP,TLS & UDP.
+ex: Gaming/VIOP/video streaming 
+NT--> will fwd the traffic depending on port/ip to instances.
+low latecy,high transmission, without network delay/interruption. 
+Sticky sessions will work with NL.
+
+Featured:
+1. High availablilty with network
+2. health monitor
+3. sticky seession
+4. low latency
+5. link and dns name support
+
+SS--> NLB will create SS, 10 content watching in youtube
+when 1st request LB sents to server 1, all request frm that user sents server1 only  
+whenever they try to access, it will route to the fixed data base everytime.
+
+Gateway
+usefull deleing with Virtual appliences, ex: VPN/Firewall.
+for hign security, sends high encripted secure.
+working for a company which will work for VPN/Firewall.
+
+Crosszone: traffic will send based on instances present in availablility zone.
+ex: 1 AZ have 2 instance 2 AZ have 5 instances, crosszone will equally distributes the traffic.
+
+

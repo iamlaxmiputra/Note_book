@@ -1,0 +1,21 @@
+
+
+| Aspect              | `while` loop                                                   | `for` loop                                        |
+| ------------------- | -------------------------------------------------------------- | ------------------------------------------------- |
+| **Purpose**         | Runs **as long as a condition is true**                        | Iterates over a **fixed list or range of values** |
+| **Condition check** | Condition is checked **before every iteration**                | Values are **predefined** or generated            |
+| **Best used when**  | You **don’t know** how many times the loop will run            | You **know** how many times the loop should run   |
+| **Input handling**  | Commonly used with **user input**, files, or monitoring        | Commonly used with **files, ranges, arguments**   |
+| **Control**         | Loop ends only when condition becomes false                    | Loop ends after the list/range is exhausted       |
+| **Risk**            | Can easily become **infinite loop** if condition isn’t updated | Safer, less chance of infinite loops              |
+| **Typical syntax**  | `while [ condition ]`                                          | `for var in list`                                 |
+
+case and if-elif-else loop:
+
+| Aspect      | `case`                      | `if-elif-else`                     |
+| ----------- | --------------------------- | ---------------------------------- |
+| Readability | Very clean for many options | Becomes messy with many conditions |
+| Best for    | Menu, command options       | Complex conditions                 |
+| Matching    | Pattern / value matching    | Boolean expressions                |
+| Performance | Faster for many choices     | Slower when many checks            |
+

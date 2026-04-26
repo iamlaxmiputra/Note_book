@@ -1,0 +1,65 @@
+route53
+-------------------------
+Domain Name System (DNS)
+===================================================================================================================
+* Amazon Route 53 is a scalable Domain Name System (DNS) and domain registration service from Amazon Web Services.
+* Amazon Route 53 is a highly available DNS and domain management service that routes internet traffic
+ to the correct AWS or external resources.
+
+It connects your domain name (like myapp.com) to your server or AWS resource.
+
+Route 53 is used for DNS activity i.e. converts your IP to your hostname and it will perform further activities.
+=====================================================================================================================
+
+Why is it called Route 53?
+“Route” → It routes traffic.
+
+“53” → DNS uses port 53.
+
+It provides:
+1 ️Domain Registration
+2️ DNS Management
+3 Traffic Routing & Health Checks
+
+===================================================================================================================
+Core Components of Route 53
+1️ Hosted Zone
+	A Hosted Zone is a container for DNS records.
+Types:
+	Public Hosted Zone → For internet websites
+	Private Hosted Zone → For internal VPC use
+	
+2️ DNS Records
+	A Record : Maps domain → IPv4 address (myapp.com → 3.120.55.10)
+	AAAA Record :Maps domain → IPv6 address
+	CNAME Record : Maps domain → another domain (www.myapp.com → myapp.com)
+	MX Record : Used for email routing
+	TXT Record :Domain verification
+	
+=====================================================================================================================
+Routing Policies in Route 53
+1️ Simple Routing : One domain → One resource
+2️ Weighted Routing : Split traffic by percentage. (80% → Old server 20% → New server Good for testing)
+3️ Latency-Based Routing : Sends users to nearest region. (User in India → Mumbai region)
+4️ Failover Routing : Primary + Backup server. (If primary fails → Traffic goes to backup.)
+5️ Geolocation Routing : Route traffic based on country. (India users → Indian website)
+6️ Multi-Value Routing: Returns multiple IPs for load balancing.
+=====================================================================================================================
+Health Checks
+Route 53 can monitor:
+HTTP,HTTPS, TCP endpoints
+============================================================================
+Hosted zone:
+
+A hosted zone is a container for DNS (Domain Name System) records for a specific domain. 
+It defines how internet traffic is routed for that domain.
+
+Types of Hosted Zones (in Route 53)
+
+1. Public Hosted Zone
+Used for domains accessible on the internet
+Example: example.com for a public website
+
+2. Private Hosted Zone
+Used inside a private network (like inside a VPC)
+Not accessible publicly

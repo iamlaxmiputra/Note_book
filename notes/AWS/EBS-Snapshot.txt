@@ -1,0 +1,132 @@
+Date:31-1-2026 - EBS/Snapshot and ec2 set Password
+===========================================================================================================================
+* EBS Volumes and Snapshot:
+=============================================================================================================================
+EBS: Elastic Block Storage
+Volume: Disk
+
+EBS volume is an virtual disk in cloud.
+EBS allows to create volume(disk) and attach the volume to EC2 instance.
+Further, we can create partitions in the disk, format the disk, create filesystem to write the data into disk and perform mapping the filesystem with disk.
+
+* primary disk: boot disk - Operating system - whenever the machine is launched its created.
+
+Process of secondary volume:
+  * Create volume
+  * Attach volume to EC2 instance (same availablility zone)
+
+=============================================================================================================================
+Types of volumes:
+=============================================================================================================================
+1. General purpose SSD: Solid state drive
+          * SSD is costly in terms of cost
+          * SSD is very fast in processing speed
+          * SDD is used for very frequently accessed data
+                  eg: Database and application etc
+
+eg: GP2, GP3, 
+2. Provisioned IOPS SSD IOPS-1, Provisioned IOPS-2 etc
+		Highest performance SSD voulume for mission critical low-latency or high=throughput workloads
+		
+eg: io1, io2
+3. Cold HDD: Hard disk drive   
+          * HDD is less costly in terms of cost
+          * HDD is very slow in processing speed
+          * HDD is used for very infrequently accessed data
+                  eg: Data ware house and Big Data etc     
+
+eg: sc1 
+4. Throughput optimized, magnetic etc
+Low cost HDD volume designed for frequently accessed
+eg: st1
+=============================================================================================================
+How to create an EBS volume ?
+=======================================================================================================
+Elastic block storage -> volumes -> create volumes
+
+======================================================================================================
+How to attach EBS volume to EC2 instance?
+======================================================================================================
+Elastic block storage -> volumes -> select volume -> attach volumes
+
+======================================================================================================
+How to verify volume attach to EC2 instance inside the machine via CLI?
+======================================================================================================
+1. lsblk: list block list
+
+[root@ip-172-31-47-121 ~]# lsblk
+
+============================================================================================================
+How to detach the disk?
+============================================================================================================
+1. Unmounting the filesystem
+   umount /app/devops
+
+2. go to volumes -> select volumes -> actions -> detach volume
+
+=====================================================================================================================
+How to attach formatted existing disk to new Ec2 instance ?
+=====================================================================================================================
+1. Attach the volume to new Ec2 instance.
+ * Attach volume -
+      go to EBS -> Volumes -> select volume -> Actions -> Attach
+      availablity zone : based on disk created
+      Instance name: select from drop down
+      click on attach
+
+go to Elastic block storage -> volumes -> select volume -> attach volumes
+
+2. verify lsblk
+
+===========================================================================================================================
+Snapshots: Snapshot is point in time backup where we can take backup for the volumes.
+Create a point-in-time snapshot of an EBS volume and use it as a baseline for new volumes or for data backup. You can create snapshots from an individual volume, or you can create multi-volume snapshots from all of the volumes attached to an instance.
+===========================================================================================================================
+* Creation of Snapshots from volume ?
+     go to snapshots -> create snapshots -> select volume  -> create snapshot
+
+  * From Snapshot, how to create volumes?
+    go to snapshot -> select snapshot -> Actions -> create volume from snapshot -> Select volume -> select AZ's -> create volume.
+  
+  * How to ship snapshot from one region to another region?
+go to snapshot -> select snapshot -> Actions -> Copy snapshot -> select the destination region -> copy snapshot
+     
+
+ * How to delete an snapshots?
+   command: go to EC2 -> Elastic block storage -> go to snapshots -> select snapshot -> Actions -> delete snapshots
+
+=========================================================================================================================
+Connect EC2 instance with password instead of .pem key
+
+We can connect instance withot key pair:
+method 1:
+Set the passowrd 
+Method 2:
+createand attach the Role "AWSSSManagedforInstancecore" to the ec2-instnace
+and try to connect using "connect" and "EC2 Instance connect" option in AWS UI 
+=========================================================================================================================
+Steps:to set password for EC2 instance
+========================================================================================================================
+Connect the ec2-instance with .pem key
+Go to root user
+	#sudo su
+	# vi /etc/ssh/sshd_config
+Look for "PasswordAuthentication" update as "Yes"
+save and exit from vi
+	#systemctl restart sshd_config
+Check for the stats should show "Active=Running"
+	#systemctl status sshd_config 
+now set ec2-user password
+	#passwd ec2-user
+set the password ex: Test@123
+now exit from the terminal
+Try to login ec2-instance without key pair
+	#ssh ec2-user@<public_IP>
+enter the Password ==> Now able to login without keypair
+============================================================================================================================
+
+or just add this 
+=====================
+PasswordAuthentication yes
+PermitRootLogin no
+UsePAM yes
